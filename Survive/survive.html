@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
     <title>TRBB 生存戰第19期</title>
-    <meta name="theme-color" content="#fff4e6">
+    <meta name="theme-color" content="#f3f7f3">
     <script>
         (function () {
             var t = null;
@@ -12,13 +12,13 @@
             if (t !== "light" && t !== "dark") t = "light"; // 預設淺色
             document.documentElement.setAttribute("data-theme", t);
             var m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute("content", t === "dark" ? "#170e22" : "#fff4e6");
+            if (m) m.setAttribute("content", t === "dark" ? "#0c1d15" : "#f3f7f3");
         })();
     </script>
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://unpkg.com/lucide@latest"></script>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Creepster&family=Noto+Sans+TC:wght@400;700;900&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Noto+Sans+TC:wght@400;700;900&display=swap');
         body { font-family: 'Noto Sans TC', sans-serif; -webkit-tap-highlight-color: transparent; }
         input::-webkit-outer-spin-button, input::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
         .bg-tri-gradient { background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%); }
@@ -31,24 +31,24 @@
         .animate-success { animation: bounce-in 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards; }
         option:disabled { color: #cbd5e1; background-color: #f8fafc; }
 
-        /* ===== 🎃 萬聖節主題（淺色 / 暗色）===== */
-        :root { /* 淺色：糖果南瓜 */
-                --page:#fff4e6; --soft:#fbead6; --card:#ffffff; --card2:#f6e3cf; --hover:#f0d6bb; --line:#f0d6bb;
-                --ink:#2a1640; --mist:#7a6390; --dim:#b7a3c6; --pumpkin:#e8620c; --candle:#ffc65c;
-                --weekend:#fff0dc; --bar:rgba(255,244,230,.9); --field:rgba(255,255,255,.7);
-                --ok:#5a9e1f; --ok-bg:rgba(90,158,31,.1); --ok-ink:#3f7a10;
-                --bad:#e03b3b; --bad-bg:rgba(224,59,59,.08); --bad-ink:#c62828;
-                --glow:rgba(255,160,60,.18); color-scheme: light; }
-        :root[data-theme="dark"] { /* 暗色：午夜 */
-                --page:#170e22; --soft:#1f1330; --card:#25172f; --card2:#2f1f3d; --hover:#3a2850; --line:#3b2950;
-                --ink:#f3e9dc; --mist:#a893b8; --dim:#6e5a80; --pumpkin:#ff7a1a;
-                --weekend:#2d1a2c; --bar:rgba(23,14,34,.88); --field:rgba(23,14,34,.55);
-                --ok:#8fd14f; --ok-bg:rgba(143,209,79,.12); --ok-ink:#b6f27a;
-                --bad:#ff5c5c; --bad-bg:rgba(255,92,92,.12); --bad-ink:#ff9a9a;
-                --glow:rgba(255,198,92,.12); color-scheme: dark; }
+        /* ===== 🎄 聖誕節主題（淺色 / 暗色）===== */
+        :root { /* 淺色：初雪松林 */
+                --page:#f3f7f3; --soft:#e9f1ea; --card:#ffffff; --card2:#e1ece3; --hover:#cfe0d3; --line:#d5e4d8;
+                --ink:#12301f; --mist:#58705f; --dim:#9db3a3; --accent:#c62839; --on-accent:#ffffff; --candle:#f2c14e;
+                --weekend:#fdeeed; --bar:rgba(243,247,243,.9); --field:rgba(255,255,255,.7);
+                --ok:#2e8b57; --ok-bg:rgba(46,139,87,.1); --ok-ink:#1e6b3f;
+                --bad:#d9730d; --bad-bg:rgba(217,115,13,.1); --bad-ink:#a85305;
+                --glow:rgba(242,193,78,.22); color-scheme: light; }
+        :root[data-theme="dark"] { /* 暗色：聖誕夜 */
+                --page:#0c1d15; --soft:#12271c; --card:#162d21; --card2:#1e3a2b; --hover:#28493a; --line:#264636;
+                --ink:#f4efe6; --mist:#9fb8a9; --dim:#5f7d6c; --accent:#ff6464; --on-accent:#2a0508;
+                --weekend:#2a1a1f; --bar:rgba(12,29,21,.88); --field:rgba(12,29,21,.55);
+                --ok:#6fd49a; --ok-bg:rgba(111,212,154,.12); --ok-ink:#9be8bb;
+                --bad:#ffa94d; --bad-bg:rgba(255,169,77,.12); --bad-ink:#ffc78a;
+                --glow:rgba(255,211,107,.1); color-scheme: dark; }
         html body { background: radial-gradient(circle at 85% -10%, var(--glow) 0, transparent 35%), var(--page); color: var(--ink); transition: background-color .3s, color .3s; }
         html body *, html body ::before, html body ::after { border-color: var(--line); }
-        .totalTimesDisplay-ref { font-family: 'Creepster', 'Noto Sans TC', cursive; font-weight: 400; letter-spacing: .05em; }
+        html body .totalTimesDisplay-ref { font-family: 'Mountains of Christmas', 'Noto Sans TC', cursive; font-weight: 700; letter-spacing: .02em; }
 
         .bg-white { background-color: var(--card) !important; }
         .bg-white\/90 { background-color: var(--bar) !important; }
@@ -61,17 +61,21 @@
         .text-slate-900, .text-slate-800, .text-slate-700 { color: var(--ink) !important; }
         .text-slate-500, .text-slate-400 { color: var(--mist) !important; }
         .text-slate-300 { color: var(--dim) !important; }
-        .text-blue-600 { color: var(--pumpkin) !important; }
+        .text-blue-600 { color: var(--accent) !important; }
         .text-blue-300 { color: var(--candle) !important; }
-        .bg-blue-600 { background-color: var(--pumpkin) !important; color: #2a1200 !important; }
-        .border-blue-600 { border-color: var(--pumpkin) !important; border-top-color: transparent !important; }
-        .focus\:ring-blue-500:focus { --tw-ring-color: var(--pumpkin) !important; }
+        .bg-blue-600 { background-color: var(--accent) !important; color: var(--on-accent) !important; }
+        .border-blue-600 { border-color: var(--accent) !important; border-top-color: transparent !important; }
+        .focus\:ring-blue-500:focus { --tw-ring-color: var(--accent) !important; }
         input::placeholder { color: var(--dim); }
+
+        /* 導覽列底部：紅白拐杖糖條紋 */
+        nav::after { content: ""; position: absolute; left: 0; right: 0; bottom: -3px; height: 3px;
+                     background: repeating-linear-gradient(135deg, var(--accent) 0 8px, #f4efe6 8px 16px); pointer-events: none; }
 
         /* 週末卡片與日期標籤 */
         .bg-amber-50\/60 { background-color: var(--weekend) !important; }
-        .bg-amber-200 { background-color: var(--pumpkin) !important; color: #2a1200 !important; }
-        .bg-slate-900 { background-color: #4b2a6b !important; }
+        .bg-amber-200 { background-color: var(--candle) !important; color: #3a2a00 !important; }
+        .bg-slate-900 { background-color: #1f5a3a !important; }
 
         /* 達標 / 未達標輸入框 */
         .border-green-500 { border-color: var(--ok) !important; }
@@ -83,31 +87,43 @@
         .text-red-700 { color: var(--bad-ink) !important; }
 
         /* 英雄榜：第一名與分數顏色（淺色時加深） */
-        .bg-yellow-50 { background-color: rgba(255,122,26,.14) !important; }
-        .border-yellow-100 { border-color: rgba(255,122,26,.4) !important; }
+        .bg-yellow-50 { background-color: rgba(242,193,78,.2) !important; }
+        .border-yellow-100 { border-color: rgba(214,160,30,.5) !important; }
         :root:not([data-theme="dark"]) .text-red-400 { color:#dc2626 !important; }
         :root:not([data-theme="dark"]) .text-sky-400 { color:#0284c7 !important; }
         :root:not([data-theme="dark"]) .text-orange-400 { color:#ea580c !important; }
         :root:not([data-theme="dark"]) .text-lime-400 { color:#4d7c0f !important; }
 
-        /* 夜空面板（兩種主題都保留夜空） */
-        .bg-tri-gradient { background: radial-gradient(circle at 78% 22%, #3d2558 0, transparent 55%), linear-gradient(160deg, #2a1640 0%, #120a1b 100%); }
-        .status-panel-ref.bg-green-600 { background: radial-gradient(circle at 75% 70%, #ffb14a 0, transparent 55%), linear-gradient(150deg, #ff7a1a 0%, #b8410a 100%) !important; }
-        .status-panel-ref .moon { position:absolute; top:14px; right:22%; width:38px; height:38px; border-radius:50%; background:#f7e7b8; box-shadow:0 0 30px 6px rgba(247,231,184,.35); transition: opacity .5s; }
-        .status-panel-ref.bg-green-600 .moon { opacity:0; }
-        .status-panel-ref .bats { position:absolute; top:10px; right:34%; opacity:.55; }
+        /* 面板（兩種主題都保留夜空）：未達標＝松林夜，達標＝聖誕紅 */
+        .bg-tri-gradient { background: radial-gradient(circle at 78% 22%, #1f5a3f 0, transparent 55%), linear-gradient(160deg, #123524 0%, #07110c 100%); }
+        .status-panel-ref.bg-green-600 { background: radial-gradient(circle at 75% 70%, #ff8a6b 0, transparent 55%), linear-gradient(150deg, #d12a3c 0%, #7a1020 100%) !important; }
 
-        /* 南瓜燈：達標時點亮 */
-        .jack .face { fill:#1a0d06; transition: fill .4s, filter .4s; }
-        .jack .body { fill:#e8661a; }
-        .status-panel-ref.bg-green-600 .jack .face { fill:#ffe27a; filter: drop-shadow(0 0 6px #ffd54a); }
-        .status-panel-ref.bg-green-600 .jack { animation: celebrate .8s ease-in-out 2; }
-        .halloween-badge { background: var(--pumpkin); color:#2a1200; }
+        /* 飄雪 */
+        .status-panel-ref::before { content: ""; position: absolute; inset: -200px 0 0 0; pointer-events: none; opacity: .55;
+            background-image:
+                radial-gradient(2px 2px at 20px 30px, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 90px 80px, #fff, transparent),
+                radial-gradient(2.5px 2.5px at 150px 20px, #fff, transparent),
+                radial-gradient(1.5px 1.5px at 60px 140px, #fff, transparent),
+                radial-gradient(2px 2px at 180px 120px, #fff, transparent);
+            background-size: 200px 200px; animation: snowfall 14s linear infinite; }
+        @keyframes snowfall { to { transform: translateY(200px); } }
+
+        /* 聖誕樹：達標時點亮燈泡與星星 */
+        .tree .body { fill:#1f7a4a; }
+        .tree .t2 { fill:#2a9158; }
+        .tree .t3 { fill:#176a3f; }
+        .tree .star { fill:#b89a4a; transition: fill .4s, filter .4s; }
+        .tree .bulb { fill:#6f8f7c; opacity:.55; transition: fill .4s, opacity .4s, filter .4s; }
+        .status-panel-ref.bg-green-600 .tree .star { fill:#ffe08a; filter: drop-shadow(0 0 8px #ffe08a); }
+        .status-panel-ref.bg-green-600 .tree .bulb { fill: var(--c); opacity:1; filter: drop-shadow(0 0 4px var(--c)); }
+        .status-panel-ref.bg-green-600 .tree { animation: celebrate .8s ease-in-out 2; }
+        .xmas-badge { background: var(--accent); color: var(--on-accent); }
 
         .custom-scroll::-webkit-scrollbar-thumb { background: var(--hover) !important; }
         option { background: var(--card); color: var(--ink); }
         option:disabled { color: var(--dim) !important; background-color: var(--soft) !important; }
-        @media (prefers-reduced-motion: reduce) { .status-panel-ref .jack { animation: none !important; } }
+        @media (prefers-reduced-motion: reduce) { .status-panel-ref .tree, .status-panel-ref::before { animation: none !important; } }
     </style>
 </head>
 <body class="bg-slate-50 text-slate-900 pb-32 transition-colors duration-300">
@@ -122,7 +138,7 @@
     <nav class="bg-white border-b border-slate-200 sticky top-0 z-50 px-4 py-3 shadow-sm h-[52px] flex items-center">
         <div class="max-w-5xl mx-auto w-full flex justify-between items-center text-left">
             <div class="flex items-center gap-2">
-                <i data-lucide="ghost" class="text-blue-600 w-5 h-5"></i>
+                <i data-lucide="tree-pine" class="text-blue-600 w-5 h-5"></i>
                 <span class="font-black text-base md:text-xl tracking-tight text-slate-800 uppercase leading-none">第 19 期 TRBB 鐵人生存戰</span>
             </div>
             <div class="flex gap-1 md:gap-2 items-center">
@@ -171,15 +187,15 @@
                         </div>
                         <p class="targetTip-ref text-xs mt-2 font-bold text-blue-300 transition-all italic text-left">門檻：游 750m / 騎 20km / 跑 5km</p>
                     </div>
-                    <div class="moon"></div><svg class="bats" width="70" height="26" viewBox="0 0 70 26" aria-hidden="true" fill="#0b0610"><path d="M10 10 q3-6 6 0 q3-4 6 2 q-4-1-6 3 q-2-4-6-3 q-1-1 0-2z"/><path d="M40 4 q4-7 8 0 q4-5 8 2 q-5-1-8 4 q-3-5-8-4 q-1-1 0-2z"/><path d="M28 18 q2-4 4 0 q2-3 4 1 q-3 0-4 2 q-1-2-4-2z"/></svg>
-                    <div class="statusIcon-ref absolute right-6 -bottom-6 transition-all"><svg class="jack w-44 h-44" viewBox="0 0 120 110" aria-hidden="true"><path d="M58 10 q4-10 14-8 q-8 4-8 12z" fill="#5e8a2c"/><ellipse class="body" cx="38" cy="62" rx="30" ry="40"/><ellipse class="body" cx="82" cy="62" rx="30" ry="40"/><ellipse class="body" cx="60" cy="62" rx="30" ry="44" style="filter:brightness(1.08)"/><path class="face" d="M30 50 l14-12 l6 16z M90 50 l-14-12 l-6 16z M56 62 l4-8 l4 8z M28 74 q32 26 64 0 l-8 2 l-4 8 l-8-6 l-8 8 l-8-8 l-8 6 l-4-8z"/></svg></div>
+                    
+                    <div class="statusIcon-ref absolute right-6 -bottom-6 transition-all"><svg class="tree w-44 h-44" viewBox="0 0 120 110" aria-hidden="true"><rect x="54" y="96" width="12" height="12" rx="2" fill="#7a4a2a"/><path class="body t3" d="M60 54 L98 98 H22 Z"/><path class="body t2" d="M60 34 L90 74 H30 Z"/><path class="body" d="M60 18 L82 50 H38 Z"/><path class="star" d="M60 2 l3.2 6.6 7.2 1 -5.2 5.1 1.2 7.2 -6.4 -3.4 -6.4 3.4 1.2 -7.2 -5.2 -5.1 7.2 -1z"/><circle class="bulb" style="--c:#ff5a5f" cx="56" cy="40" r="3"/><circle class="bulb" style="--c:#ffd36b" cx="67" cy="55" r="3"/><circle class="bulb" style="--c:#7cc4ff" cx="46" cy="64" r="3"/><circle class="bulb" style="--c:#ff5a5f" cx="72" cy="72" r="3"/><circle class="bulb" style="--c:#ffd36b" cx="38" cy="88" r="3"/><circle class="bulb" style="--c:#7cc4ff" cx="60" cy="84" r="3"/><circle class="bulb" style="--c:#ff5a5f" cx="84" cy="90" r="3"/></svg></div>
                 </section>
             </div>
         </div>
 
         <section id="statusPanel-mobile" class="lg:hidden status-panel-ref rounded-2xl p-3 shadow-lg text-white transition-all duration-300 bg-tri-gradient sticky top-[52px] z-40 overflow-hidden flex items-center min-h-[64px] border-b border-white/10 mx-[-4px] text-left">
             <div class="relative z-10 flex items-center gap-3 w-full px-1 text-left">
-                <div class="statusIcon-ref shrink-0 text-left"><svg class="jack w-9 h-9" viewBox="0 0 120 110" aria-hidden="true"><path d="M58 10 q4-10 14-8 q-8 4-8 12z" fill="#5e8a2c"/><ellipse class="body" cx="38" cy="62" rx="30" ry="40"/><ellipse class="body" cx="82" cy="62" rx="30" ry="40"/><ellipse class="body" cx="60" cy="62" rx="30" ry="44" style="filter:brightness(1.08)"/><path class="face" d="M30 50 l14-12 l6 16z M90 50 l-14-12 l-6 16z M56 62 l4-8 l4 8z M28 74 q32 26 64 0 l-8 2 l-4 8 l-8-6 l-8 8 l-8-8 l-8 6 l-4-8z"/></svg></div>
+                <div class="statusIcon-ref shrink-0 text-left"><svg class="tree w-9 h-9" viewBox="0 0 120 110" aria-hidden="true"><rect x="54" y="96" width="12" height="12" rx="2" fill="#7a4a2a"/><path class="body t3" d="M60 54 L98 98 H22 Z"/><path class="body t2" d="M60 34 L90 74 H30 Z"/><path class="body" d="M60 18 L82 50 H38 Z"/><path class="star" d="M60 2 l3.2 6.6 7.2 1 -5.2 5.1 1.2 7.2 -6.4 -3.4 -6.4 3.4 1.2 -7.2 -5.2 -5.1 7.2 -1z"/><circle class="bulb" style="--c:#ff5a5f" cx="56" cy="40" r="3"/><circle class="bulb" style="--c:#ffd36b" cx="67" cy="55" r="3"/><circle class="bulb" style="--c:#7cc4ff" cx="46" cy="64" r="3"/><circle class="bulb" style="--c:#ff5a5f" cx="72" cy="72" r="3"/><circle class="bulb" style="--c:#ffd36b" cx="38" cy="88" r="3"/><circle class="bulb" style="--c:#7cc4ff" cx="60" cy="84" r="3"/><circle class="bulb" style="--c:#ff5a5f" cx="84" cy="90" r="3"/></svg></div>
                 <div class="flex-1 flex items-center justify-between text-left">
                     <div class="flex flex-col text-left">
                         <p class="text-white/70 text-[10px] font-black tracking-wider uppercase text-left">本週達標次數</p>
@@ -203,7 +219,7 @@
     <!-- 英雄榜頁面 -->
     <main id="page-results" class="hidden max-w-5xl mx-auto p-4 md:p-6 space-y-6 pb-32 text-left">
         <div class="flex flex-col md:flex-row gap-4 items-center justify-between text-left">
-            <h2 class="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-2 italic leading-none text-left"><span>🦇</span>三鐵英雄榜</h2>
+            <h2 class="text-xl md:text-2xl font-black text-slate-800 flex items-center gap-2 italic leading-none text-left"><span>🎅</span>三鐵英雄榜</h2>
             <div class="flex gap-2 w-full md:w-auto text-left">
                 <select id="resultWeekSelect" onchange="renderRankings()" class="flex-1 md:flex-none bg-white border border-slate-200 p-2 md:p-2.5 rounded-xl text-xs md:text-sm font-black focus:ring-2 focus:ring-blue-500 outline-none text-left">
                     <option value="overall">開賽至今總累計</option>
@@ -269,12 +285,13 @@
         <div class="bg-white rounded-[24px] p-8 flex flex-col items-center shadow-2xl border border-white/20 animate-in fade-in zoom-in duration-300 max-w-[260px] w-full min-h-[220px] justify-center text-center text-left text-left text-left">
             <div id="loader-spinner" class="w-16 h-16 border-4 border-blue-600 border-t-transparent rounded-full animate-spin text-left text-left"></div>
             <div id="loader-success" class="hidden flex flex-col items-center animate-success text-left text-left text-left text-left text-left text-left text-left"><i data-lucide="check" class="w-12 h-12 text-green-600 stroke-[3] text-left text-left text-left text-left text-left text-left"></i></div>
-            <p id="loaderText" class="mt-6 font-black text-slate-800 tracking-wider text-sm italic text-left text-left text-left text-left text-left text-left">南瓜燈點燈中...</p>
+            <p id="loaderText" class="mt-6 font-black text-slate-800 tracking-wider text-sm italic text-left text-left text-left text-left text-left text-left">聖誕樹點燈中...</p>
         </div>
     </div>
 
     <script>
         const THRESHOLDS = { swim: 750, bike: 20, run: 5 };
+        const FESTIVE_DAYS = { '12/24': '🎄 Christmas Eve', '12/25': '🎅 Merry Christmas' };
         const WEEK_START_DATES = {
             1: "2026/10/05", 2: "2026/10/12", 3: "2026/10/19", 4: "2026/10/26",
             5: "2026/11/02", 6: "2026/11/09", 7: "2026/11/16", 8: "2026/11/23",
@@ -452,7 +469,7 @@
             document.documentElement.setAttribute('data-theme', next);
             try { localStorage.setItem('trbb_theme', next); } catch (e) {}
             const m = document.querySelector('meta[name="theme-color"]');
-            if (m) m.setAttribute('content', next === 'dark' ? '#170e22' : '#fff4e6');
+            if (m) m.setAttribute('content', next === 'dark' ? '#0c1d15' : '#f3f7f3');
             renderThemeIcon();
         }
 
@@ -546,7 +563,7 @@
                 else { panel.classList.add('bg-tri-gradient'); panel.classList.remove('bg-green-600'); }
             });
             document.querySelectorAll('.targetTip-ref').forEach(tip => {
-                if (totalTimes >= 4) { tip.innerText = "🎃 恭喜！本週目標已達成，糖果到手！"; tip.classList.add('text-white'); tip.classList.remove('text-blue-300'); }
+                if (totalTimes >= 4) { tip.innerText = "🎄 恭喜！本週目標已達成，聖誕禮物到手！"; tip.classList.add('text-white'); tip.classList.remove('text-blue-300'); }
                 else { tip.innerText = "門檻：游 750m / 騎 20km / 跑 5km"; tip.classList.remove('text-white'); tip.classList.add('text-blue-300'); }
             });
 
@@ -579,7 +596,7 @@
                                 <span class="font-black text-slate-800 tracking-tight text-2xl leading-none text-left text-left">
                                     ${getFormattedDate(state.weekNumber, idx)}
                                 </span>
-                                ${getFormattedDate(state.weekNumber, idx) === '10/31' ? '<span class="mt-1.5 self-start text-[10px] font-black px-2 py-0.5 rounded-full halloween-badge">🎃 Halloween</span>' : ''}
+                                ${FESTIVE_DAYS[getFormattedDate(state.weekNumber, idx)] ? `<span class="mt-1.5 self-start text-[10px] font-black px-2 py-0.5 rounded-full xmas-badge">${FESTIVE_DAYS[getFormattedDate(state.weekNumber, idx)]}</span>` : ''}
                             </div>
                         </div>
                         <div class="grid grid-cols-3 gap-3 mt-auto text-left text-left text-left">
@@ -617,7 +634,7 @@
             };
 
             const sports = [
-                { id: 'times', label: '🎃 勤奮王', color: 'red', unit: '次' },
+                { id: 'times', label: '🎄 勤奮王', color: 'red', unit: '次' },
                 { id: 'swim', label: '🏊 游泳排名', color: 'sky', unit: 'km' },
                 { id: 'bike', label: '🚴 騎車排名', color: 'orange', unit: 'km' },
                 { id: 'run', label: '🏃 跑步排名', color: 'lime', unit: 'km' }
@@ -633,11 +650,11 @@
                     const score = getScore(p, sport.id);
                     const medals = ['🥇', '🥈', '🥉']; const formattedScore = sport.id === 'times' ? Math.round(score) : score.toFixed(1);
                     return `<div class="flex items-center justify-between p-3 rounded-2xl ${idx === 0 ? 'bg-yellow-50 border border-yellow-100' : 'bg-slate-50'} text-left text-left text-left text-left text-left text-left text-left"><div class="flex items-center gap-3 text-left text-left text-left text-left text-left text-left text-left"><span>${medals[idx]}</span><div class="flex flex-col text-left text-left text-left text-left text-left text-left text-left text-left"><span class="font-black text-slate-800 text-xs md:text-sm text-left text-left text-left text-left text-left text-left text-left text-left">${p.name}</span><span class="text-[8px] md:text-[9px] font-bold text-slate-400 uppercase text-left text-left text-left text-left text-left text-left text-left text-left text-left">${p.group}</span></div></div><span class="font-black text-${sport.color}-400 text-base md:text-lg leading-none text-left text-left text-left text-left text-left text-left text-left text-left text-left">${formattedScore}<small class="text-[8px] md:text-[9px] ml-0.5 opacity-60 text-left text-left text-left text-left text-left text-left text-left text-left text-left">${sport.unit}</small></span></div>`;
-                }).join('') : '<p class="text-xs text-slate-300 italic py-2 text-left">目前空蕩蕩，只有幽靈 👻</p>'}</div></div>`;
+                }).join('') : '<p class="text-xs text-slate-300 italic py-2 text-left">目前空蕩蕩，只有雪人在等你 ⛄</p>'}</div></div>`;
             }).join('');
 
             if (!hasData) {
-                container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 font-bold italic text-left">這週還沒人出沒 🕸️</div>`;
+                container.innerHTML = `<div class="col-span-full py-12 text-center text-slate-400 font-bold italic text-left">這週還沒人上榜，只有雪花飄過 ❄️</div>`;
             }
         }
 
@@ -653,7 +670,7 @@
             try {
                 await fetch(GAS_WEB_APP_URL, { method: 'POST', mode: 'no-cors', body: JSON.stringify({ userName: state.selectedName, weekNumber: state.weekNumber, days: state.days }) });
                 spinner.classList.add('hidden'); success.classList.remove('hidden');
-                lucide.createIcons(); text.innerText = "提交成功！不給糖就搗蛋 🍬";
+                lucide.createIcons(); text.innerText = "提交成功！Merry Christmas 🎅";
                 // 提交成功後，更新本地快取的個人數據
                 state.currentUserData.weeklyRawData[state.weekNumber] = state.days.flatMap(d => [d.swim ? d.swim/1000 : "", d.bike, d.run]);
                 await new Promise(resolve => setTimeout(resolve, 1500));
