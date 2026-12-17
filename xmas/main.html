@@ -514,7 +514,7 @@ let guests = [], selectedGuest = null, highlightedTable = null, useDemo = true;
 (async function init() {
   let reason = "";
   try {
-    const res = await fetch(GAS_URL + "?action=getGuests");
+    const res = await fetch(`${GAS_URL}?action=getGuests&t=${Date.now()}`);
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); }
@@ -830,7 +830,7 @@ async function doCheckin(g, btn) {
   setCheckinBusy(true, g, btn);
   try {
     if (!useDemo) {
-      let url = `${GAS_URL}?action=checkin&name=${encodeURIComponent(g.name)}`;
+      let url = `${GAS_URL}?action=checkin&name=${encodeURIComponent(g.name)}&t=${Date.now()}`;
       if (g.id) url += `&id=${encodeURIComponent(g.id)}`;
       const res = await fetch(url);
       const data = await res.json();
