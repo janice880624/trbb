@@ -174,7 +174,7 @@
         </div>
       </div>
       <div class="top-actions">
-        <a class="secondary-button small hide-sm" href="main.html" style="text-decoration:none"><i data-lucide="arrow-left" style="width:16px;height:16px"></i>報到頁</a>
+        <a class="secondary-button small hide-sm" href="main.html" style="text-decoration:none"><i data-lucide="arrow-left" style="width:16px;height:16px"></i>預覽頁</a>
         <button id="logoutBtn" class="secondary-button small hidden" type="button"><i data-lucide="log-out" style="width:16px;height:16px"></i>登出</button>
       </div>
     </div>
@@ -204,7 +204,7 @@
         <div>
           <div class="eyebrow">ADMIN · 後台管理</div>
           <h1 class="admin-title serif">賓客與報到管理</h1>
-          <p class="admin-desc">即時查看報到進度，手動協助報到、取消報到，或新增與匯入賓客名單。</p>
+          <p class="admin-desc">即時查看報到進度，手動報到、取消報到，或新增與匯入賓客名單。</p>
         </div>
         <div class="header-actions">
           <button id="refreshBtn" class="secondary-button" type="button"><i data-lucide="refresh-cw" style="width:18px;height:18px"></i>重新整理</button>
@@ -523,7 +523,7 @@ function buildRow(g) {
     box.append(yes, no);
     c5.appendChild(box);
   } else {
-    const toggle = el("button", "compact-button", g.checked ? "取消報到" : "協助報到");
+    const toggle = el("button", "compact-button", g.checked ? "取消報到" : "報到");
     toggle.type = "button";
     toggle.addEventListener("click", () => setChecked(g, !g.checked));
     const del = el("button", "compact-button delete", "刪除"); del.type = "button";
