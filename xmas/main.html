@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>聖誕趴賓客報到系統</title>
+<title>12/20 晚宴 TRBB 餐敘｜賓客座位查詢</title>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -335,31 +335,33 @@
       <div class="brand-wrap">
         <div class="brand-mark"><i data-lucide="tree-pine" style="width:20px;height:20px"></i></div>
         <div>
-          <p class="brand-kicker">CHRISTMAS PARTY</p>
-          <p class="brand-name serif">聖誕趴迎賓台</p>
+          <p class="brand-kicker">TRBB DINNER · 12/20</p>
+          <p class="brand-name serif">賓客座位查詢</p>
         </div>
       </div>
+      <!-- 示範模式提示標籤（當連線成功時自動隱藏） -->
+      <span id="demoLabel" class="demo-badge" style="display:none"></span>
     </div>
   </header>
 
   <main>
-    <!-- 報到 -->
+    <!-- 查詢 -->
     <section class="page-wrap hero-grid" aria-labelledby="checkin-heading">
       <div class="hero-copy-wrap">
-        <div class="eyebrow">MERRY CHRISTMAS · 聖誕快樂</div>
-        <h1 class="hero-title serif">聖誕夜，<br>從這裡入座。</h1>
-        <p class="hero-copy">輸入你的姓名查詢座位，確認資料後完成報到，再依桌號入座。今晚好好吃、好好玩。</p>
-        <div class="hero-hint"><i data-lucide="armchair"></i><span>下方有會場座位圖，可縮放並點選桌子查看同桌夥伴</span></div>
+        <div class="eyebrow">12/20 晚宴 · TRBB 餐敘</div>
+        <h1 class="hero-title serif">歡迎蒞臨，<br>請查詢您的座位。</h1>
+        <p class="hero-copy">輸入您的姓名或編號查詢桌次，確認同桌夥伴後依桌號入座。今晚好好吃、好好玩。</p>
+        <div class="hero-hint"><i data-lucide="armchair"></i><span>下方有 20 桌會場座位圖，可縮放並點選桌子查看同桌名單</span></div>
       </div>
 
       <section class="panel" aria-labelledby="checkin-heading">
         <div class="panel-body">
           <div class="panel-head">
             <div>
-              <h2 id="checkin-heading" class="panel-title serif">賓客自助報到</h2>
-              <p class="panel-sub">查詢名單後，請核對資訊再完成報到。</p>
+              <h2 id="checkin-heading" class="panel-title serif">賓客座位查詢</h2>
+              <p class="panel-sub">輸入姓名或編號，即可查看桌次與同桌夥伴。</p>
             </div>
-            <div class="icon-chip"><i data-lucide="user-check" style="width:20px;height:20px"></i></div>
+            <div class="icon-chip"><i data-lucide="search" style="width:20px;height:20px"></i></div>
           </div>
 
           <label class="field-label" for="searchInput">姓名或編號</label>
@@ -378,7 +380,6 @@
             <div class="guest-card">
               <div class="gc-top">
                 <span class="guest-name" id="gName"></span>
-                <span class="badge" id="gBadge"></span>
               </div>
               <div class="gc-meta">
                 <span class="id-badge" id="gId"></span>
@@ -387,11 +388,7 @@
               </div>
             </div>
             <div class="tm-label" id="tmLabel"></div>
-            <div id="tmList" style="margin-bottom:.75rem"></div>
-            <div id="checkinStatus" class="checkin-status" role="status" aria-live="polite">
-              <span class="spinner"></span><span id="checkinStatusText">正在報到，請稍候…</span>
-            </div>
-            <button class="primary-button" id="mainCheckinBtn" type="button" onclick="checkinSelected()">確認報到</button>
+            <div id="tmList" style="margin-bottom:.25rem"></div>
           </div>
         </div>
       </section>
@@ -401,14 +398,14 @@
     <section class="page-wrap" style="padding-top:0" aria-labelledby="map-heading">
       <div class="section-head">
         <div>
-          <div class="eyebrow">SEATING · 會場座位</div>
+          <div class="eyebrow">SEATING · 20 桌會場配置</div>
           <h2 id="map-heading" class="section-title serif">會場座位圖</h2>
         </div>
       </div>
       <div class="panel map-panel">
-        <div class="map-outer" id="mapOuter">
+        <div class="map-outer" id="mapOuter" style="max-width:680px;margin:0 auto;">
           <div class="map-inner" id="mapInner">
-            <svg id="venueMap" viewBox="-4 5 118 70" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="會場座位圖"></svg>
+            <svg id="venueMap" viewBox="0 0 100 140" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="12/20 晚宴 TRBB 餐敘 20 桌會場座位圖"></svg>
           </div>
           <div class="map-controls">
             <button class="map-btn" type="button" onclick="zoomMap(1.25)" title="放大" aria-label="放大">＋</button>
@@ -416,55 +413,15 @@
             <button class="map-btn" type="button" onclick="resetMap()" title="重設" aria-label="重設"><i data-lucide="locate-fixed" style="width:18px;height:18px"></i></button>
           </div>
         </div>
-        <div id="tableDetail">
+        <div id="tableDetail" style="max-width:680px;margin:1rem auto 0;">
           <div class="td-title" id="tdTitle"></div>
           <div class="td-chips" id="tdChips"></div>
         </div>
       </div>
     </section>
-
-    <!-- 統計 -->
-    <section class="page-wrap" style="padding-top:0" aria-labelledby="stats-heading">
-      <div class="section-head">
-        <div>
-          <div class="eyebrow">LIVE · 即時統計</div>
-          <h2 id="stats-heading" class="section-title serif">報到進度</h2>
-        </div>
-      </div>
-      <div class="metrics-grid">
-        <article class="metric-card">
-          <div class="metric-top">
-            <div>
-              <p class="metric-label">整體報到率</p>
-              <p class="metric-sub" id="rateProgressLabel">0 / 0</p>
-            </div>
-            <p class="serif metric-num" id="ratePct">0%</p>
-          </div>
-          <div class="progress-track" aria-hidden="true"><div class="progress-fill" id="progressFill"></div></div>
-        </article>
-        <article class="metric-card">
-          <div class="metric-row">
-            <div class="metric-dot" style="background:#dceade;color:#276044"><i data-lucide="user-check" style="width:20px;height:20px"></i></div>
-            <div><p class="metric-sub" style="margin:0">已報到</p><p class="serif metric-num" id="rateChecked">0</p></div>
-          </div>
-        </article>
-        <article class="metric-card">
-          <div class="metric-row">
-            <div class="metric-dot" style="background:#f1eee7;color:#6a6963"><i data-lucide="user-round-x" style="width:20px;height:20px"></i></div>
-            <div><p class="metric-sub" style="margin:0">尚未報到</p><p class="serif metric-num" id="ratePending">0</p></div>
-          </div>
-        </article>
-        <article class="metric-card">
-          <div class="metric-row">
-            <div class="metric-dot" style="background:#fff4d9;color:#79571e"><i data-lucide="users" style="width:20px;height:20px"></i></div>
-            <div><p class="metric-sub" style="margin:0">賓客總數</p><p class="serif metric-num" id="rateTotal">0</p></div>
-          </div>
-        </article>
-      </div>
-    </section>
   </main>
 
-  <footer>Merry Christmas · 祝大家今晚玩得開心 🎄</footer>
+  <footer>12/20 晚宴 TRBB 餐敘 · 祝大家今晚玩得開心 🎄</footer>
 </div>
 
 <div class="map-tooltip" id="tooltip"></div>
@@ -472,7 +429,7 @@
 
 <script>
 // ================================================================
-// 設定：換成你的 Google Apps Script 網址
+// 設定：換成你的 Google Apps Script 或 Cloudflare Worker 網址
 // ================================================================
 const GAS_URL = "https://2026xmas.trbb226.workers.dev/";
 // ================================================================
@@ -485,20 +442,16 @@ const DEMO_GUESTS = [
   {name:"張志豪", id:"004", table:3, relation:"朋友", checked:false},
 ];
 
-// 桌子座標（viewBox -4 5 118 70）；共 36 桌，由最右排起、由上而下、由右至左編號 1–36
+// 桌子座標（viewBox 0 0 100 140）；共 20 桌，依 12/20 晚宴 TRBB 餐敘配置圖排列
 const TABLE_POS = {
-  1:{x:107,y:20}, 2:{x:107,y:34}, 3:{x:107,y:48},
-  4:{x:98,y:27}, 5:{x:98,y:41}, 6:{x:98,y:55},
-  7:{x:89,y:20}, 8:{x:89,y:34}, 9:{x:89,y:48},
-  10:{x:80,y:27}, 11:{x:80,y:41}, 12:{x:80,y:55},
-  13:{x:71,y:20}, 14:{x:71,y:34}, 15:{x:71,y:48},
-  16:{x:62,y:27}, 17:{x:62,y:41}, 18:{x:62,y:55},
-  19:{x:49,y:27}, 20:{x:49,y:41}, 21:{x:49,y:55},
-  22:{x:40,y:20}, 23:{x:40,y:34}, 24:{x:40,y:48},
-  25:{x:31,y:27}, 26:{x:31,y:41}, 27:{x:31,y:55},
-  28:{x:22,y:20}, 29:{x:22,y:34}, 30:{x:22,y:48},
-  31:{x:13,y:27}, 32:{x:13,y:41}, 33:{x:13,y:55},
-  34:{x:4,y:20}, 35:{x:4,y:34}, 36:{x:4,y:48},
+  1:{x:31,y:28},  2:{x:63,y:28},
+  3:{x:15,y:37},  4:{x:47,y:37},  5:{x:79,y:37},
+  6:{x:31,y:49},  7:{x:63,y:49},
+  8:{x:15,y:60},  9:{x:47,y:60},  10:{x:79,y:60},
+  11:{x:31,y:72}, 12:{x:63,y:72},
+  13:{x:15,y:83}, 14:{x:47,y:83}, 15:{x:79,y:83},
+  16:{x:31,y:94}, 17:{x:63,y:94},
+  18:{x:15,y:105}, 19:{x:47,y:105}, 20:{x:79,y:105},
 };
 
 // 地圖配色（對應 CSS 色票）
@@ -512,23 +465,32 @@ let guests = [], selectedGuest = null, highlightedTable = null, useDemo = true;
 // ── Init ──────────────────────────────────────────────────────
 (async function init() {
   let reason = "";
+  const demoLabel = document.getElementById("demoLabel");
   try {
     const res = await fetch(`${GAS_URL}?action=getGuests&t=${Date.now()}`);
     const text = await res.text();
     let data;
     try { data = JSON.parse(text); }
     catch(e) { throw new Error("後端沒有回傳 JSON（可能是權限未設為「所有人」或網址不是 /exec）"); }
-    if (data.guests) { guests = data.guests; useDemo = false; }
-    else throw new Error(data.error || "後端回傳格式不正確");
+    if (data.guests) {
+      guests = data.guests;
+      useDemo = false;
+    } else {
+      throw new Error(data.error || "後端回傳格式不正確");
+    }
   } catch(e) {
     reason = e.message || String(e);
     guests = DEMO_GUESTS.map(g => ({...g}));
-    document.getElementById("demoLabel").textContent = "示範模式｜" + reason;
+    if (demoLabel) {
+      demoLabel.textContent = "示範模式｜" + reason;
+      demoLabel.style.display = "inline-flex";
+    }
     showToast("無法連動試算表：" + reason, "error");
     console.error("GAS error:", e);
   }
-  if (!useDemo) document.getElementById("demoLabel").style.display = "none";
-  updateStats();
+  if (!useDemo && demoLabel) {
+    demoLabel.style.display = "none";
+  }
   buildMap();
   if (window.lucide) lucide.createIcons();
 })();
@@ -549,36 +511,53 @@ function buildMap() {
   };
 
   // 外牆
-  svg.appendChild(el("rect",{x:-3,y:6,width:116,height:65,fill:C.floor,stroke:C.gold,"stroke-width":.5,rx:2}));
-  // 舞台
-  svg.appendChild(el("rect",{x:43,y:6,width:24,height:7,fill:C.ink,rx:1}));
-  svg.appendChild(txt(55,10.5,"舞　台",{fill:"#f4d99b","font-size":2.8,"font-weight":"700"}));
+  svg.appendChild(el("rect",{x:3,y:5,width:94,height:130,fill:C.floor,stroke:C.gold,"stroke-width":.6,rx:2}));
+  // 右側牆雙線裝飾
+  svg.appendChild(el("line",{x1:92,y1:6,x2:92,y2:134,stroke:"rgba(199,154,69,.45)","stroke-width":.35}));
+  svg.appendChild(el("line",{x1:94,y1:6,x2:94,y2:134,stroke:"rgba(199,154,69,.45)","stroke-width":.35}));
 
-  // 入口
-  svg.appendChild(el("rect",{x:45,y:67.5,width:20,height:3.5,fill:"none",stroke:C.gold,"stroke-width":.5,"stroke-dasharray":"1.2,.6"}));
-  svg.appendChild(txt(55,70,"入 口",{fill:C.goldDeep,"font-size":2.2,"font-weight":"600"}));
+  // 音控區（左上）
+  svg.appendChild(el("rect",{x:11,y:7.5,width:15,height:4.2,fill:"#fff",stroke:C.sage,"stroke-width":.4,rx:.8}));
+  svg.appendChild(txt(18.5,10.3,"音控區",{fill:C.ink,"font-size":2,"font-weight":"700"}));
 
-  // 圖例
-  [[70,67.5,"rgba(39,96,68,.18)","rgba(39,96,68,.7)","全桌已到"],
-   [85,67.5,"rgba(199,154,69,.25)","rgba(199,154,69,.85)","部分已到"],
-   [101,67.5,"rgba(255,253,248,.95)","rgba(117,150,130,.8)","尚未到"]]
-  .forEach(([cx,cy,fill,stroke,label]) => {
-    svg.appendChild(el("circle",{cx,cy,r:1.5,fill,stroke,"stroke-width":.5}));
-    svg.appendChild(txt(cx+2.5,cy+.6,label,{fill:"#566d66","font-size":1.9,"text-anchor":"start"}));
-  });
+  // 舞台區（上方中央）
+  svg.appendChild(el("rect",{x:29,y:7,width:40,height:10,fill:C.ink,rx:1.2}));
+  svg.appendChild(txt(49,13,"舞 台 區",{fill:"#f4d99b","font-size":3.8,"font-weight":"700"}));
+  // 舞台兩側小方塊裝飾
+  svg.appendChild(el("rect",{x:26.5,y:10.5,width:2,height:3.2,fill:"none",stroke:C.gold,"stroke-width":.35}));
+  svg.appendChild(el("rect",{x:69.5,y:10.5,width:2,height:3.2,fill:"none",stroke:C.gold,"stroke-width":.35}));
 
-  // 圓桌
+  // 簽到桌（下方偏左）
+  svg.appendChild(el("rect",{x:22,y:115,width:20,height:5.5,fill:"#fff",stroke:C.gold,"stroke-width":.5,rx:.8}));
+  svg.appendChild(txt(32,118.5,"簽到桌",{fill:C.goldDeep,"font-size":2.1,"font-weight":"700"}));
+
+  // 櫃台（左下）
+  svg.appendChild(txt(10.5,127.8,"櫃台",{fill:C.ink,"font-size":2.6,"font-weight":"700"}));
+  svg.appendChild(el("rect",{x:17,y:123,width:4.5,height:9.5,fill:"#fff",stroke:C.sage,"stroke-width":.45,rx:.6}));
+
+  // 入口（下方中央）
+  svg.appendChild(txt(47,125.5,"入 口",{fill:C.berry,"font-size":2.7,"font-weight":"700"}));
+  svg.appendChild(el("path",{d:"M47 127.5 L44.5 130.5 L46 130.5 L46 133.2 L48 133.2 L48 130.5 L49.5 130.5 Z",fill:C.berry}));
+
+  // 訂席組（右下 L 型）
+  svg.appendChild(el("path",{
+    d:"M62 120.5 L86 120.5 L86 125 L66.5 125 L66.5 133 L62 133 Z",
+    fill:"#fff",stroke:C.gold,"stroke-width":.5
+  }));
+  svg.appendChild(txt(76.5,130,"訂席組",{fill:C.ink,"font-size":2.8,"font-weight":"700"}));
+
+  // 圓桌（1–20 桌）
   Object.entries(TABLE_POS).forEach(([num, pos]) => {
     const n = parseInt(num);
     const g = document.createElementNS(ns,"g");
     g.setAttribute("class","t-group"); g.setAttribute("data-table",n); g.style.cursor="pointer";
-    const circle = el("circle",{cx:pos.x,cy:pos.y,r:4,fill:"rgba(255,253,248,.95)",stroke:"rgba(117,150,130,.8)","stroke-width":.5});
-    const ring   = el("circle",{cx:pos.x,cy:pos.y,r:5.3,fill:"none",stroke:C.gold,"stroke-width":.6,"stroke-dasharray":"1,.8",opacity:0});
+    const circle = el("circle",{cx:pos.x,cy:pos.y,r:6.2,fill:"rgba(255,253,248,.95)",stroke:"rgba(117,150,130,.85)","stroke-width":.55});
+    const ring   = el("circle",{cx:pos.x,cy:pos.y,r:7.6,fill:"none",stroke:C.gold,"stroke-width":.7,"stroke-dasharray":"1.2,.9",opacity:0});
     const label  = document.createElementNS(ns,"text");
-    label.setAttribute("x",pos.x); label.setAttribute("y",pos.y+.9);
+    label.setAttribute("x",pos.x); label.setAttribute("y",pos.y+1.2);
     label.setAttribute("text-anchor","middle"); label.setAttribute("font-family","'DM Sans',sans-serif");
     label.setAttribute("font-weight","700");
-    label.setAttribute("font-size","2.6"); label.setAttribute("fill",C.ink);
+    label.setAttribute("font-size","3.5"); label.setAttribute("fill",C.ink);
     label.textContent = n;
     g.appendChild(circle); g.appendChild(ring); g.appendChild(label);
     g.addEventListener("click", () => onTableClick(n));
@@ -596,21 +575,12 @@ function updateMap() {
     const circle = g.querySelectorAll("circle")[0];
     const ring   = g.querySelectorAll("circle")[1];
     const label  = g.querySelector("text");
-    const tg = guests.filter(x => x.table === n);
-    const allDone  = tg.length > 0 && tg.every(x => x.checked);
-    const someDone = tg.some(x => x.checked);
     const isHL = highlightedTable === n;
     if (isHL) {
-      circle.setAttribute("fill","rgba(199,154,69,.3)"); circle.setAttribute("stroke",C.gold); circle.setAttribute("stroke-width","0.9");
+      circle.setAttribute("fill","rgba(199,154,69,.28)"); circle.setAttribute("stroke",C.gold); circle.setAttribute("stroke-width","0.9");
       ring.setAttribute("opacity","1"); label.setAttribute("fill",C.ink);
-    } else if (allDone) {
-      circle.setAttribute("fill","rgba(39,96,68,.18)"); circle.setAttribute("stroke","rgba(39,96,68,.7)"); circle.setAttribute("stroke-width","0.5");
-      ring.setAttribute("opacity","0"); label.setAttribute("fill",C.green);
-    } else if (someDone) {
-      circle.setAttribute("fill","rgba(199,154,69,.25)"); circle.setAttribute("stroke","rgba(199,154,69,.85)"); circle.setAttribute("stroke-width","0.5");
-      ring.setAttribute("opacity","0"); label.setAttribute("fill","#79571e");
     } else {
-      circle.setAttribute("fill","rgba(255,253,248,.95)"); circle.setAttribute("stroke","rgba(117,150,130,.8)"); circle.setAttribute("stroke-width","0.5");
+      circle.setAttribute("fill","rgba(255,253,248,.95)"); circle.setAttribute("stroke","rgba(117,150,130,.85)"); circle.setAttribute("stroke-width","0.55");
       ring.setAttribute("opacity","0"); label.setAttribute("fill",C.ink);
     }
   });
@@ -691,8 +661,8 @@ function renderTableDetail(n) {
   else tg.forEach(g => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "td-chip" + (g.checked?" ck":"");
-    btn.textContent = (g.checked?"✓ ":"") + g.name;
+    btn.className = "td-chip";
+    btn.textContent = g.name;
     btn.onclick = () => selectGuest(g);
     chips.appendChild(btn);
   });
@@ -705,7 +675,7 @@ function showTooltip(n, e) {
   if (!tg.length) return;
   const tt = document.getElementById("tooltip");
   tt.innerHTML = `<div class="tt-title">第 ${n} 桌</div>` +
-    tg.map(g => `<div class="tt-guest${g.checked?" ck":""}">${g.checked?"✓ ":""}${g.name}</div>`).join("");
+    tg.map(g => `<div class="tt-guest">${g.name}</div>`).join("");
   tt.style.display = "block";
   tt.style.left = (e.clientX + 12) + "px";
   tt.style.top  = (e.clientY + 12) + "px";
@@ -768,9 +738,6 @@ function renderGuestPanel() {
   document.getElementById("gTable").textContent = g.table;
   document.getElementById("gId").textContent = g.id ? "編號 " + g.id : "";
   document.getElementById("gRelation").textContent = g.relation || "";
-  const badge = document.getElementById("gBadge");
-  badge.textContent = g.checked ? "✓ 已報到" : "待報到";
-  badge.className = "badge " + (g.checked ? "badge-done" : "badge-pending");
   const tms = guests.filter(x => x.table === g.table);
   document.getElementById("tmLabel").textContent = `同桌賓客（${tms.length} 人）`;
   const list = document.getElementById("tmList");
@@ -783,79 +750,9 @@ function renderGuestPanel() {
     left.querySelector(".tm-name").textContent = tm.name;
     left.querySelector(".tm-rel").textContent = [tm.id ? "#" + tm.id : "", tm.relation || ""].filter(Boolean).join(" ");
     row.appendChild(left);
-    if (tm.checked) {
-      const done = document.createElement("span");
-      done.className = "done-mark"; done.textContent = "✓ 已到";
-      row.appendChild(done);
-    } else {
-      const b = document.createElement("button");
-      b.type = "button"; b.className = "compact-button"; b.textContent = "報到";
-      b.addEventListener("click", () => doCheckin(tm, b));
-      row.appendChild(b);
-    }
     list.appendChild(row);
   });
-  const btn = document.getElementById("mainCheckinBtn");
-  btn.style.display = g.checked ? "none" : "inline-flex";
-  btn.textContent = "確認報到"; btn.disabled = false; btn.classList.remove("is-loading");
   document.getElementById("guestPanel").style.display = "block";
-}
-
-// ── Check-in ──────────────────────────────────────────────────
-let checking = false;
-
-async function checkinSelected() {
-  if (selectedGuest && !selectedGuest.checked) await doCheckin(selectedGuest, document.getElementById("mainCheckinBtn"));
-}
-
-function setCheckinBusy(on, g, btn) {
-  const panel = document.getElementById("guestPanel");
-  const status = document.getElementById("checkinStatus");
-  panel.classList.toggle("is-busy", on);
-  status.classList.toggle("show", on);
-  if (on) {
-    document.getElementById("checkinStatusText").textContent = `正在為 ${g.name} 報到，請稍候…`;
-    if (btn) {
-      btn.classList.add("is-loading");
-      btn.innerHTML = '<span class="spinner"></span>報到中…';
-    }
-  }
-}
-
-async function doCheckin(g, btn) {
-  if (checking) return;
-  if (!g || g.checked) { showToast(`${g ? g.name : ""} 已完成報到`,"warning"); return; }
-  checking = true;
-  setCheckinBusy(true, g, btn);
-  try {
-    if (!useDemo) {
-      let url = `${GAS_URL}?action=checkin&name=${encodeURIComponent(g.name)}&t=${Date.now()}`;
-      if (g.id) url += `&id=${encodeURIComponent(g.id)}`;
-      const res = await fetch(url);
-      const data = await res.json();
-      if (!data.ok) throw new Error(data.error || "報到失敗");
-    }
-    g.checked = true;
-    showToast(`🎄 ${g.name} 報到成功！請入座第 ${g.table} 桌`,"success");
-  } catch(e) { showToast("報到失敗：" + (e.message || "請重試"),"error"); }
-  checking = false;
-  setCheckinBusy(false);
-  updateStats(); updateMap();
-  if (selectedGuest) renderGuestPanel();
-  if (highlightedTable) renderTableDetail(highlightedTable);
-}
-
-// ── Stats ─────────────────────────────────────────────────────
-function updateStats() {
-  const checked = guests.filter(g => g.checked).length;
-  const total   = guests.length;
-  const pct     = total ? Math.round(checked / total * 100) : 0;
-  document.getElementById("rateChecked").textContent = checked;
-  document.getElementById("rateTotal").textContent   = total;
-  document.getElementById("ratePct").textContent     = pct + "%";
-  document.getElementById("ratePending").textContent = total - checked;
-  document.getElementById("rateProgressLabel").textContent = `${checked} / ${total}`;
-  document.getElementById("progressFill").style.width = pct + "%";
 }
 
 // ── Toast ─────────────────────────────────────────────────────
