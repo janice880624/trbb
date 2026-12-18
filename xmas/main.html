@@ -246,6 +246,16 @@
   .map-outer:active { cursor: grabbing; }
   .map-inner { width: 100%; transform-origin: 0 0; will-change: transform; }
   #venueMap { width: 100%; display: block; }
+  /* 圓桌報到率環形進度條動畫 */
+  .t-progress {
+    transition: stroke-dashoffset .85s cubic-bezier(.22, 1, .36, 1), stroke .35s ease;
+  }
+  .map-legend {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: .75rem 1.25rem;
+    margin-top: .85rem; font-size: .82rem; color: var(--muted);
+  }
+  .legend-item { display: inline-flex; align-items: center; gap: .4rem; }
+  .legend-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
   .map-controls { position: absolute; bottom: 12px; right: 12px; display: flex; gap: .4rem; }
   .map-btn {
     width: 38px; height: 38px; border-radius: 12px; display: grid; place-items: center;
@@ -387,8 +397,7 @@
                 <span id="gRelation"></span>
               </div>
             </div>
-            <div class="tm-label" id="tmLabel"></div>
-            <div id="tmList" style="margin-bottom:.25rem"></div>
+            <!-- 已移除同桌賓客清單，保持查詢結果簡潔 -->
           </div>
         </div>
       </section>
@@ -413,6 +422,11 @@
             <button class="map-btn" type="button" onclick="resetMap()" title="重設" aria-label="重設"><i data-lucide="locate-fixed" style="width:18px;height:18px"></i></button>
           </div>
         </div>
+        <div class="map-legend" aria-label="報到率圖例">
+          <span class="legend-item"><span class="legend-dot" style="background:#276044"></span>全桌已到 (100%)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#c79a45"></span>部分已到 (圓環依比例填滿)</span>
+          <span class="legend-item"><span class="legend-dot" style="background:#dfe7e2;border:1px solid #759682"></span>尚未報到 (0%)</span>
+        </div>
         <div id="tableDetail" style="max-width:680px;margin:1rem auto 0;">
           <div class="td-title" id="tdTitle"></div>
           <div class="td-chips" id="tdChips"></div>
@@ -436,10 +450,14 @@ const GAS_URL = "https://2026xmas.trbb226.workers.dev/";
 
 // 示範資料（連不上 Google Sheet 時使用）
 const DEMO_GUESTS = [
-  {name:"王小明", id:"001", table:2, relation:"同事", checked:false},
-  {name:"李小華", id:"002", table:2, relation:"同事", checked:false},
-  {name:"陳美玲", id:"003", table:3, relation:"朋友", checked:false},
-  {name:"張志豪", id:"004", table:3, relation:"朋友", checked:false},
+  {name:"王小明", id:"001", table:2, relation:"同事", checked:true},
+  {name:"李小華", id:"002", table:2, relation:"同事", checked:true},
+  {name:"林大衛", id:"005", table:2, relation:"同事", checked:false},
+  {name:"陳美玲", id:"003", table:3, relation:"朋友", checked:true},
+  {name:"張志豪", id:"004", table:3, relation:"朋友", checked:true},
+  {name:"吳佳穎", id:"006", table:4, relation:"家屬", checked:true},
+  {name:"黃冠宇", id:"007", table:4, relation:"家屬", checked:false},
+  {name:"周欣怡", id:"008", table:4, relation:"家屬", checked:false},
 ];
 
 // 桌子座標（viewBox 0 0 100 140）；共 20 桌，依 12/20 晚宴 TRBB 餐敘配置圖排列
@@ -547,42 +565,90 @@ function buildMap() {
   svg.appendChild(txt(76.5,130,"訂席組",{fill:C.ink,"font-size":2.8,"font-weight":"700"}));
 
   // 圓桌（1–20 桌）
+  const r = 6.2;
+  const circum = 2 * Math.PI * r;
   Object.entries(TABLE_POS).forEach(([num, pos]) => {
     const n = parseInt(num);
     const g = document.createElementNS(ns,"g");
     g.setAttribute("class","t-group"); g.setAttribute("data-table",n); g.style.cursor="pointer";
-    const circle = el("circle",{cx:pos.x,cy:pos.y,r:6.2,fill:"rgba(255,253,248,.95)",stroke:"rgba(117,150,130,.85)","stroke-width":.55});
-    const ring   = el("circle",{cx:pos.x,cy:pos.y,r:7.6,fill:"none",stroke:C.gold,"stroke-width":.7,"stroke-dasharray":"1.2,.9",opacity:0});
+    // 底色圓
+    const circle = el("circle",{cx:pos.x,cy:pos.y,r:r,fill:"rgba(255,253,248,.95)",stroke:"#e2e7e3","stroke-width":1.1});
+    // 報到率環形進度條（從 12 點鐘方向順時針填滿）
+    const prog = el("circle",{
+      cx:pos.x,cy:pos.y,r:r,fill:"none",stroke:C.gold,"stroke-width":1.25,
+      "stroke-linecap":"round",
+      "stroke-dasharray":circum,
+      "stroke-dashoffset":circum,
+      transform:`rotate(-90 ${pos.x} ${pos.y})`,
+      class:"t-progress"
+    });
+    const ring   = el("circle",{cx:pos.x,cy:pos.y,r:7.9,fill:"none",stroke:C.gold,"stroke-width":.7,"stroke-dasharray":"1.2,.9",opacity:0});
     const label  = document.createElementNS(ns,"text");
-    label.setAttribute("x",pos.x); label.setAttribute("y",pos.y+1.2);
+    label.setAttribute("x",pos.x); label.setAttribute("y",pos.y+.8);
     label.setAttribute("text-anchor","middle"); label.setAttribute("font-family","'DM Sans',sans-serif");
     label.setAttribute("font-weight","700");
-    label.setAttribute("font-size","3.5"); label.setAttribute("fill",C.ink);
+    label.setAttribute("font-size","3.3"); label.setAttribute("fill",C.ink);
     label.textContent = n;
-    g.appendChild(circle); g.appendChild(ring); g.appendChild(label);
+    // 桌號下方顯示報到率百分比小字
+    const pctText = document.createElementNS(ns,"text");
+    pctText.setAttribute("class","t-pct");
+    pctText.setAttribute("x",pos.x); pctText.setAttribute("y",pos.y+3.3);
+    pctText.setAttribute("text-anchor","middle"); pctText.setAttribute("font-family","'DM Sans',sans-serif");
+    pctText.setAttribute("font-weight","600");
+    pctText.setAttribute("font-size","1.8"); pctText.setAttribute("fill",C.goldDeep);
+    pctText.textContent = "";
+    g.appendChild(circle); g.appendChild(prog); g.appendChild(ring); g.appendChild(label); g.appendChild(pctText);
     g.addEventListener("click", () => onTableClick(n));
     g.addEventListener("mouseenter", e => showTooltip(n, e));
     g.addEventListener("mouseleave", hideTooltip);
     svg.appendChild(g);
   });
 
-  updateMap();
+  // 延遲一幀讓 SVG 進度條播放「從 0% 慢慢填滿」的動畫
+  requestAnimationFrame(() => updateMap());
 }
 
 function updateMap() {
+  const circum = 2 * Math.PI * 6.2;
   document.querySelectorAll(".t-group").forEach(g => {
     const n = parseInt(g.dataset.table);
-    const circle = g.querySelectorAll("circle")[0];
-    const ring   = g.querySelectorAll("circle")[1];
-    const label  = g.querySelector("text");
+    const circles = g.querySelectorAll("circle");
+    const circle = circles[0];
+    const prog   = circles[1];
+    const ring   = circles[2];
+    const label  = g.querySelectorAll("text")[0];
+    const pctText = g.querySelectorAll("text")[1];
+
+    const tg = guests.filter(x => x.table === n);
+    const total = tg.length;
+    const checked = tg.filter(x => x.checked).length;
+    const ratio = total ? checked / total : 0;
+    const pct = Math.round(ratio * 100);
     const isHL = highlightedTable === n;
-    if (isHL) {
-      circle.setAttribute("fill","rgba(199,154,69,.28)"); circle.setAttribute("stroke",C.gold); circle.setAttribute("stroke-width","0.9");
-      ring.setAttribute("opacity","1"); label.setAttribute("fill",C.ink);
+
+    // 環形進度條填滿比例
+    prog.setAttribute("stroke-dashoffset", circum * (1 - ratio));
+    if (ratio === 1 && total > 0) {
+      prog.setAttribute("stroke", C.green);
+      circle.setAttribute("fill", isHL ? "rgba(39,96,68,.24)" : "rgba(39,96,68,.12)");
+      label.setAttribute("fill", C.green);
+      pctText.setAttribute("fill", C.green);
+    } else if (ratio > 0) {
+      prog.setAttribute("stroke", C.gold);
+      circle.setAttribute("fill", isHL ? "rgba(199,154,69,.26)" : "rgba(255,251,242,.96)");
+      label.setAttribute("fill", C.ink);
+      pctText.setAttribute("fill", C.goldDeep);
     } else {
-      circle.setAttribute("fill","rgba(255,253,248,.95)"); circle.setAttribute("stroke","rgba(117,150,130,.85)"); circle.setAttribute("stroke-width","0.55");
-      ring.setAttribute("opacity","0"); label.setAttribute("fill",C.ink);
+      prog.setAttribute("stroke", "transparent");
+      circle.setAttribute("fill", isHL ? "rgba(199,154,69,.22)" : "rgba(255,253,248,.95)");
+      label.setAttribute("fill", C.ink);
+      pctText.setAttribute("fill", "#8a9a95");
     }
+
+    circle.setAttribute("stroke", isHL ? C.gold : "#e2e7e3");
+    circle.setAttribute("stroke-width", isHL ? "1.1" : "1.1");
+    ring.setAttribute("opacity", isHL ? "1" : "0");
+    pctText.textContent = total ? `${pct}%` : "";
   });
 }
 
@@ -654,15 +720,19 @@ function renderTableDetail(n) {
   const el = document.getElementById("tableDetail");
   if (highlightedTable !== n) { el.style.display="none"; return; }
   const tg = guests.filter(g => g.table === n);
-  document.getElementById("tdTitle").textContent = `第 ${n} 桌賓客（${tg.length} 人）`;
+  const checked = tg.filter(g => g.checked).length;
+  const pct = tg.length ? Math.round(checked / tg.length * 100) : 0;
+  document.getElementById("tdTitle").textContent = tg.length
+    ? `第 ${n} 桌賓客（已報到 ${checked}/${tg.length} 人 · ${pct}%）`
+    : `第 ${n} 桌賓客（0 人）`;
   const chips = document.getElementById("tdChips");
   chips.innerHTML = "";
   if (!tg.length) { chips.innerHTML = `<span style="font-size:14px;color:#6c7f79">此桌尚無資料</span>`; }
   else tg.forEach(g => {
     const btn = document.createElement("button");
     btn.type = "button";
-    btn.className = "td-chip";
-    btn.textContent = g.name;
+    btn.className = "td-chip" + (g.checked ? " ck" : "");
+    btn.textContent = (g.checked ? "✓ " : "") + g.name;
     btn.onclick = () => selectGuest(g);
     chips.appendChild(btn);
   });
@@ -673,9 +743,11 @@ function renderTableDetail(n) {
 function showTooltip(n, e) {
   const tg = guests.filter(g => g.table === n);
   if (!tg.length) return;
+  const checked = tg.filter(g => g.checked).length;
+  const pct = Math.round(checked / tg.length * 100);
   const tt = document.getElementById("tooltip");
-  tt.innerHTML = `<div class="tt-title">第 ${n} 桌</div>` +
-    tg.map(g => `<div class="tt-guest">${g.name}</div>`).join("");
+  tt.innerHTML = `<div class="tt-title">第 ${n} 桌｜報到 ${checked}/${tg.length}（${pct}%）</div>` +
+    tg.map(g => `<div class="tt-guest${g.checked?" ck":""}">${g.checked?"✓ ":""}${g.name}</div>`).join("");
   tt.style.display = "block";
   tt.style.left = (e.clientX + 12) + "px";
   tt.style.top  = (e.clientY + 12) + "px";
@@ -738,20 +810,6 @@ function renderGuestPanel() {
   document.getElementById("gTable").textContent = g.table;
   document.getElementById("gId").textContent = g.id ? "編號 " + g.id : "";
   document.getElementById("gRelation").textContent = g.relation || "";
-  const tms = guests.filter(x => x.table === g.table);
-  document.getElementById("tmLabel").textContent = `同桌賓客（${tms.length} 人）`;
-  const list = document.getElementById("tmList");
-  list.innerHTML = "";
-  tms.forEach(tm => {
-    const row = document.createElement("div");
-    row.className = "tm-row " + (tm.name === g.name ? "me" : "other");
-    const left = document.createElement("div");
-    left.innerHTML = `<span class="tm-name"></span><span class="tm-rel"></span>`;
-    left.querySelector(".tm-name").textContent = tm.name;
-    left.querySelector(".tm-rel").textContent = [tm.id ? "#" + tm.id : "", tm.relation || ""].filter(Boolean).join(" ");
-    row.appendChild(left);
-    list.appendChild(row);
-  });
   document.getElementById("guestPanel").style.display = "block";
 }
 
