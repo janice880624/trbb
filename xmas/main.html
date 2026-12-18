@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>12/20 晚宴 TRBB 餐敘｜賓客座位查詢</title>
+<title>TRBB聖誕趴座位查詢</title>
 <script src="https://cdn.jsdelivr.net/npm/lucide@0.263.0/dist/umd/lucide.min.js"></script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Noto+Serif+TC:wght@600;700;900&display=swap" rel="stylesheet">
 <style>
@@ -346,7 +346,7 @@
         <div class="brand-mark"><i data-lucide="tree-pine" style="width:20px;height:20px"></i></div>
         <div>
           <p class="brand-kicker">TRBB DINNER · 12/20</p>
-          <p class="brand-name serif">賓客座位查詢</p>
+          <p class="brand-name serif">座位查詢</p>
         </div>
       </div>
       <!-- 示範模式提示標籤（當連線成功時自動隱藏） -->
@@ -368,7 +368,7 @@
         <div class="panel-body">
           <div class="panel-head">
             <div>
-              <h2 id="checkin-heading" class="panel-title serif">賓客座位查詢</h2>
+              <h2 id="checkin-heading" class="panel-title serif">座位查詢</h2>
               <p class="panel-sub">輸入姓名或編號，即可查看桌次與同桌夥伴。</p>
             </div>
             <div class="icon-chip"><i data-lucide="search" style="width:20px;height:20px"></i></div>
@@ -383,7 +383,7 @@
           <p class="help-text">可輸入姓名（部分文字即可）或編號，從清單中點選自己的名字。</p>
 
           <div id="dropdown">
-            <div id="noResult" style="display:none">找不到此賓客</div>
+            <div id="noResult" style="display:none">找不到此參與者</div>
           </div>
 
           <div id="guestPanel">
@@ -397,7 +397,6 @@
                 <span id="gRelation"></span>
               </div>
             </div>
-            <!-- 已移除同桌賓客清單，保持查詢結果簡潔 -->
           </div>
         </div>
       </section>
@@ -723,8 +722,8 @@ function renderTableDetail(n) {
   const checked = tg.filter(g => g.checked).length;
   const pct = tg.length ? Math.round(checked / tg.length * 100) : 0;
   document.getElementById("tdTitle").textContent = tg.length
-    ? `第 ${n} 桌賓客（已報到 ${checked}/${tg.length} 人 · ${pct}%）`
-    : `第 ${n} 桌賓客（0 人）`;
+    ? `第 ${n} 桌夥伴（已報到 ${checked}/${tg.length} 人 · ${pct}%）`
+    : `第 ${n} 桌夥伴（0 人）`;
   const chips = document.getElementById("tdChips");
   chips.innerHTML = "";
   if (!tg.length) { chips.innerHTML = `<span style="font-size:14px;color:#6c7f79">此桌尚無資料</span>`; }
