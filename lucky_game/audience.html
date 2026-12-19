@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>得獎名單</title>
+<style>
+  :root{
+    --bg:#10151f; --panel:#1b2333; --panel-2:#212b3d;
+    --gold:#e8b84b; --gold-bright:#ffd873;
+    --text:#f2e9d8; --text-dim:#9aa5b8; --line:#2c3648;
+    --font-display:"Noto Serif TC","Songti TC",serif;
+    --font-body:"Noto Sans TC","PingFang TC",sans-serif;
+  }
+  *{box-sizing:border-box;}
+  html,body{height:100%;margin:0;}
+  body{
+    background:
+      radial-gradient(circle at 20% -10%, #2a1c1c 0%, transparent 45%),
+      radial-gradient(circle at 100% 10%, #1c2536 0%, transparent 50%),
+      var(--bg);
+    color:var(--text);
+    font-family:var(--font-body);
+    display:flex;flex-direction:column;
+    overflow:hidden;
+  }
+  header{text-align:center;padding:clamp(10px,2.2vh,26px) 16px clamp(6px,1.4vh,14px);flex:none;}
+  header h1{
+    margin:0;font-family:var(--font-display);
+    font-size:clamp(26px,4.4vw,48px);letter-spacing:.14em;
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+  }
+  #sub{color:var(--text-dim);font-size:clamp(12px,1.4vw,15px);letter-spacing:.2em;margin-top:4px;min-height:1.2em;}
+
+  .board{
+    --fs:28px;
+    flex:1;min-height:0;overflow:hidden;
+    display:flex;flex-wrap:wrap;align-content:flex-start;justify-content:center;
+    gap:calc(var(--fs)*.7);
+    padding:0 clamp(12px,3vw,40px) 16px;
+  }
+  .card{
+    flex:1 1 calc(var(--fs)*16);max-width:calc(var(--fs)*36);
+    background:linear-gradient(180deg,var(--panel),var(--panel-2));
+    border:1px solid var(--line);border-radius:calc(var(--fs)*.7);
+    padding:calc(var(--fs)*.7);
+    position:relative;overflow:hidden;
+  }
+  .card::before{
+    content:"";position:absolute;left:0;right:0;top:0;height:4px;
+    background:linear-gradient(90deg,var(--gold),var(--gold-bright),var(--gold));
+  }
+  .card.latest{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset, 0 0 24px rgba(232,184,75,.18);}
+  .card h2{
+    margin:0 0 calc(var(--fs)*.5);
+    font-family:var(--font-display);color:var(--gold-bright);
+    font-size:calc(var(--fs)*1.15);line-height:1.2;
+    display:flex;justify-content:space-between;align-items:baseline;gap:.6em;
+  }
+  .card h2 small{font-family:var(--font-body);font-size:.5em;color:var(--text-dim);white-space:nowrap;}
+  .ws{display:flex;flex-wrap:wrap;gap:calc(var(--fs)*.35);}
+  .w{
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    background:#0f1421;border:1px solid var(--line);
+    border-radius:calc(var(--fs)*.4);
+    padding:.25em .6em;font-size:var(--fs);line-height:1.15;
+  }
+  .w .en{font-size:.58em;color:var(--text-dim);letter-spacing:.08em;font-variant-numeric:tabular-nums;}
+  .w .ez{font-family:var(--font-display);color:var(--text);}
+
+  #empty{
+    position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
+    font-family:var(--font-display);font-size:clamp(22px,3.4vw,40px);
+    color:var(--text-dim);letter-spacing:.2em;pointer-events:none;
+    animation:pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse{0%,100%{opacity:.45;}50%{opacity:.95;}}
+
+  #status{
+    position:fixed;left:12px;bottom:10px;font-size:12px;color:var(--text-dim);
+    background:rgba(15,20,33,.85);border:1px solid var(--line);border-radius:8px;padding:4px 10px;
+    opacity:.75;
+  }
+  #status.bad{color:#f0a198;border-color:#6a3a35;opacity:1;}
+  #fsBtn{
+    position:fixed;right:12px;bottom:10px;
+    background:rgba(35,45,64,.85);color:var(--text);border:1px solid var(--line);
+    border-radius:8px;padding:5px 12px;font-size:13px;cursor:pointer;opacity:.45;
+    font-family:var(--font-body);
+  }
+  #fsBtn:hover{opacity:1;}
+
+  /* 揭曉畫面 */
+  .reveal{
+    position:fixed;inset:0;z-index:50;
+    background:rgba(8,11,18,.93);
+    backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:24px;text-align:center;cursor:pointer;
+  }
+  .reveal[hidden]{display:none;}
+  .rv-eyebrow{color:var(--text-dim);letter-spacing:.5em;font-size:clamp(13px,1.6vw,18px);margin-bottom:10px;}
+  .rv-prize{
+    font-family:var(--font-display);
+    font-size:clamp(34px,7vw,84px);letter-spacing:.08em;margin-bottom:clamp(14px,3vh,34px);
+    background:linear-gradient(180deg,var(--gold-bright),var(--gold));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    animation:rise .6s ease backwards;
+  }
+  .rv-list{
+    --rs:60px;
+    width:100%;max-width:1300px;max-height:64vh;overflow:hidden;
+    display:flex;flex-wrap:wrap;gap:calc(var(--rs)*.3);justify-content:center;align-content:flex-start;
+    padding:calc(var(--rs)*.4);
+  }
+  .rv-card{
+    font-family:var(--font-display);font-size:var(--rs);
+    color:#241705;line-height:1.15;
+    background:linear-gradient(155deg,var(--gold-bright),var(--gold) 75%);
+    border:1px solid #fff2c4;border-radius:.25em;
+    padding:.2em .6em;
+    display:flex;flex-direction:column;align-items:center;
+    box-shadow:0 0 28px rgba(255,216,115,.35);
+    animation:pop .5s ease backwards;
+  }
+  .rv-card .en{font-size:.5em;opacity:.75;letter-spacing:.12em;font-variant-numeric:tabular-nums;}
+  @keyframes pop{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+  @keyframes rise{from{transform:translateY(24px);opacity:0;}to{transform:none;opacity:1;}}
+  @media (prefers-reduced-motion: reduce){
+    #empty{animation:none;} .rv-card,.rv-prize{animation:none;}
+  }
+</style>
+</head>
+<body>
+  <header>
+    <h1>🏮 得獎名單</h1>
+    <div id="sub"></div>
+  </header>
+
+  <main class="board" id="board"></main>
+  <div id="empty">等待抽獎開始…</div>
+
+  <div class="reveal" id="reveal" hidden>
+    <div class="rv-eyebrow">恭 喜 得 獎</div>
+    <div class="rv-prize" id="rvPrize"></div>
+    <div class="rv-list" id="rvList"></div>
+  </div>
+
+  <div id="status">連線中…</div>
+  <button id="fsBtn" type="button">⛶ 全螢幕</button>
+
+<script>
+(function(){
+  /* ====== 設定 ====== */
+  // 已發布的試算表 CSV（備援／大量觀眾使用）
+  const CSV_URL  = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vRt14w0iU36YQzaUa0r_zVqJ-K4jIBJ4ikulWVx13bNQkX4AX2IooU92LFPUTG_85AhoHEGq1H5MV0_/pub?output=csv';
+  // Apps Script 即時讀取（比 CSV 更快更新）；讀取失敗會自動改用上面的 CSV
+  const LIVE_URL = 'https://script.google.com/macros/s/AKfycbziEtjY9N79xMAUVvMWa64KelOGlV_ChiwMWdX_EqD_JoZZX1yDnLdw0fzax00mHwHRVw/exec';
+  const POLL_MS  = 3000;
+
+  // 網址參數：?src=csv 只讀 CSV；?src=live 只讀即時；?reveal=秒數 調整揭曉畫面停留時間
+  const params = new URLSearchParams(location.search);
+  const SRC = params.get('src') || 'auto';
+  const REVEAL_MS = (parseFloat(params.get('reveal')) || 12) * 1000;
+
+  const $ = id => document.getElementById(id);
+  const board = $('board'), emptyEl = $('empty'), subEl = $('sub'), statusEl = $('status');
+  const reveal = $('reveal'), rvPrize = $('rvPrize'), rvList = $('rvList');
+
+  /* ====== 名單格式：編號+姓名 → 兩行顯示 ====== */
+  function splitEntry(s){
+    const m = String(s).match(/^\s*(\d+)\s*([^\d\s].*?)\s*$/);
+    return m ? { no:m[1], name:m[2] } : { no:'', name:String(s).trim() };
+  }
+  function fillEntry(el, s){
+    const e = splitEntry(s);
+    if(e.no){ const a = document.createElement('span'); a.className='en'; a.textContent=e.no; el.appendChild(a); }
+    const b = document.createElement('span'); b.className='ez'; b.textContent=e.name; el.appendChild(b);
+  }
+
+  /* ====== CSV 解析 ====== */
+  function parseCSV(text){
+    const rows=[]; let row=[], f='', q=false;
+    for(let i=0;i<text.length;i++){
+      const c=text[i];
+      if(q){
+        if(c==='"'){ if(text[i+1]==='"'){ f+='"'; i++; } else q=false; }
+        else f+=c;
+      } else {
+        if(c==='"') q=true;
+        else if(c===','){ row.push(f); f=''; }
+        else if(c==='\n'){ row.push(f); rows.push(row); row=[]; f=''; }
+        else if(c!=='\r') f+=c;
+      }
+    }
+    if(f!=='' || row.length){ row.push(f); rows.push(row); }
+    return rows;
+  }
+  function rowsFromCSV(text){
+    const t = parseCSV(text.replace(/^\uFEFF/,'')).filter(r=>r.some(c=>c.trim()!==''));
+    if(!t.length) return [];
+    const head = t[0].map(h=>h.trim());
+    const hasHeader = head.includes('獎項') || head.includes('得獎人');
+    const col = (name, fb)=>{ const i=head.indexOf(name); return i>=0 ? i : fb; };
+    const ip=col('獎項',0), iw=col('得獎人',1), it=col('抽出時間',2), is=col('狀態',3), ii=col('ID',4);
+    return (hasHeader ? t.slice(1) : t).map(r=>({
+      prize:(r[ip]||'').trim(), winner:(r[iw]||'').trim(), time:(r[it]||'').trim(),
+      status:(r[is]||'').trim(), id:(r[ii]||'').trim()
+    }));
+  }
+  function normalize(rows){
+    return rows
+      .map(r=>({ prize:String(r.prize||'').trim()||'未命名獎項', winner:String(r.winner||'').trim(),
+                 time:String(r.time||'').trim(), status:String(r.status||'').trim(), id:String(r.id||'').trim() }))
+      .filter(r=>r.winner && r.status!=='已取消');
+  }
+
+  /* ====== 讀取資料 ====== */
+  async function fetchWithTimeout(url, ms){
+    const ctl = new AbortController();
+    const timer = setTimeout(()=>ctl.abort(), ms);
+    try{ return await fetch(url, { cache:'no-store', signal:ctl.signal }); }
+    finally{ clearTimeout(timer); }
+  }
+  async function fetchLive(){
+    const res = await fetchWithTimeout(LIVE_URL + (LIVE_URL.includes('?')?'&':'?') + 't=' + Date.now(), 8000);
+    const data = await res.json();
+    if(!data || !data.ok || !Array.isArray(data.rows)) throw new Error('bad live data');
+    return data.rows;
+  }
+  async function fetchCSV(){
+    const res = await fetchWithTimeout(CSV_URL + (CSV_URL.includes('?')?'&':'?') + 't=' + Date.now(), 10000);
+    if(!res.ok) throw new Error('csv http '+res.status);
+    return rowsFromCSV(await res.text());
+  }
+
+  /* ====== 顯示 ====== */
+  const keyOf = r => r.id || (r.prize+'|'+r.winner+'|'+r.time);
+  const seen = new Set();
+  let firstLoad = true, lastSig = '';
+  const revealQueue = [];
+  let revealing = false;
+
+  function groupByPrize(rows){
+    const map = new Map();
+    rows.forEach(r=>{ if(!map.has(r.prize)) map.set(r.prize, []); map.get(r.prize).push(r); });
+    return Array.from(map, ([prize, list])=>({ prize, list }));
+  }
+
+  function fitBoard(){
+    const fits = ()=> board.scrollHeight <= board.clientHeight + 1;
+    let lo = 9, hi = 44;
+    board.style.overflowY = 'hidden';
+    board.style.setProperty('--fs', hi+'px');
+    if(fits()) return;
+    for(let i=0;i<12;i++){
+      const mid = (lo+hi)/2;
+      board.style.setProperty('--fs', mid+'px');
+      if(fits()) lo = mid; else hi = mid;
+    }
+    board.style.setProperty('--fs', lo+'px');
+    if(!fits()) board.style.overflowY = 'auto';
+  }
+
+  function render(rows){
+    const groups = groupByPrize(rows);
+    const sig = JSON.stringify(rows.map(keyOf)) + '|' + (rows.length ? rows[rows.length-1].prize : '');
+    if(sig === lastSig) return;
+    lastSig = sig;
+
+    board.innerHTML = '';
+    emptyEl.style.display = rows.length ? 'none' : 'flex';
+    subEl.textContent = rows.length ? ('已揭曉 '+groups.length+' 個獎項 ・ 共 '+rows.length+' 位得獎者') : '';
+    const latest = rows.length ? rows[rows.length-1].prize : null;
+
+    groups.forEach(g=>{
+      const card = document.createElement('section');
+      card.className = 'card' + (g.prize===latest ? ' latest' : '');
+      const h = document.createElement('h2');
+      const t = document.createElement('span'); t.textContent = g.prize;
+      const c = document.createElement('small'); c.textContent = g.list.length+' 位';
+      h.appendChild(t); h.appendChild(c);
+      const ws = document.createElement('div'); ws.className = 'ws';
+      g.list.forEach(r=>{ const w = document.createElement('div'); w.className='w'; fillEntry(w, r.winner); ws.appendChild(w); });
+      card.appendChild(h); card.appendChild(ws);
+      board.appendChild(card);
+    });
+    fitBoard();
+  }
+  window.addEventListener('resize', fitBoard);
+
+  /* ====== 揭曉畫面（偵測到新得獎者時顯示，點一下可略過） ====== */
+  function fitReveal(){
+    const fits = ()=> rvList.scrollHeight <= rvList.clientHeight + 1;
+    let lo = 14, hi = 84;
+    rvList.style.setProperty('--rs', hi+'px');
+    if(fits()) return;
+    for(let i=0;i<12;i++){
+      const mid = (lo+hi)/2;
+      rvList.style.setProperty('--rs', mid+'px');
+      if(fits()) lo = mid; else hi = mid;
+    }
+    rvList.style.setProperty('--rs', lo+'px');
+  }
+  let revealTimer = null;
+  function hideReveal(){
+    clearTimeout(revealTimer);
+    reveal.hidden = true;
+    revealing = false;
+    setTimeout(nextReveal, 250);
+  }
+  function nextReveal(){
+    if(revealing || !revealQueue.length) return;
+    const item = revealQueue.shift();
+    revealing = true;
+    rvPrize.textContent = item.prize;
+    rvList.innerHTML = '';
+    item.winners.forEach((w,i)=>{
+      const c = document.createElement('div');
+      c.className = 'rv-card';
+      c.style.animationDelay = (0.25 + i*0.15)+'s';
+      fillEntry(c, w);
+      rvList.appendChild(c);
+    });
+    reveal.hidden = false;
+    fitReveal();
+    revealTimer = setTimeout(hideReveal, REVEAL_MS);
+  }
+  reveal.addEventListener('click', hideReveal);
+  window.addEventListener('resize', ()=>{ if(!reveal.hidden) fitReveal(); });
+
+  /* ====== 輪詢 ====== */
+  function setStatus(msg, bad){
+    statusEl.textContent = msg;
+    statusEl.className = bad ? 'bad' : '';
+  }
+  function hhmmss(){
+    const d = new Date(), z = n=>String(n).padStart(2,'0');
+    return z(d.getHours())+':'+z(d.getMinutes())+':'+z(d.getSeconds());
+  }
+  let busy = false;
+  async function poll(){
+    if(busy) return;
+    busy = true;
+    try{
+      let rows = null, via = '';
+      if(SRC !== 'csv'){ try{ rows = await fetchLive(); via = '即時'; }catch(e){} }
+      if(!rows && SRC !== 'live'){ try{ rows = await fetchCSV(); via = 'CSV'; }catch(e){} }
+      if(!rows){ setStatus('連線失敗，重試中…', true); return; }
+
+      rows = normalize(rows);
+      const fresh = rows.filter(r=>!seen.has(keyOf(r)));
+      rows.forEach(r=>seen.add(keyOf(r)));
+      if(!firstLoad && fresh.length){
+        groupByPrize(fresh).forEach(g=>revealQueue.push({ prize:g.prize, winners:g.list.map(r=>r.winner) }));
+        nextReveal();
+      }
+      firstLoad = false;
+      render(rows);
+      setStatus('最後更新 '+hhmmss()+'（'+via+'）', false);
+    } finally { busy = false; }
+  }
+  poll();
+  setInterval(poll, POLL_MS);
+
+  /* ====== 全螢幕 ====== */
+  function toggleFS(){
+    if(document.fullscreenElement) document.exitFullscreen();
+    else if(document.documentElement.requestFullscreen) document.documentElement.requestFullscreen();
+  }
+  $('fsBtn').addEventListener('click', toggleFS);
+  document.addEventListener('keydown', e=>{
+    if(e.key==='f' || e.key==='F') toggleFS();
+    if(e.key==='Escape' && !reveal.hidden) hideReveal();
+  });
+  document.addEventListener('fullscreenchange', ()=>{
+    $('fsBtn').style.display = document.fullscreenElement ? 'none' : 'block';
+    setTimeout(fitBoard, 100);
+  });
+})();
+</script>
+</body>
+</html>
