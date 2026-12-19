@@ -564,7 +564,7 @@
 
       <div class="panel">
         <h2>獎項設定</h2>
-        <div class="hint">小獎／大獎的獎項可從試算表載入：請用右側上方的「小獎」「大獎」按鈕切換。</div>
+        <div class="hint">賽事／商品的獎項可從試算表載入：請用右側上方的「賽事」「商品」按鈕切換。</div>
         <label for="prizeName">獎項名稱</label>
         <input type="text" id="prizeName" placeholder="例如：特獎 iPhone">
         <label for="prizeQty">中獎名額</label>
@@ -678,11 +678,11 @@
   let entryMeta = {};     // 名單項目 -> {no, name}：只有從報名試算表載入的人才有，抽中後才會回寫打勾
   let syncQueue = [];     // 尚未確認寫入試算表的操作
   let prizes = [];        // 目前這一類的獎項 {id, name, qty, winners:[]}
-  // 獎項分三類：自訂（手動新增）、小獎、大獎（從 Google 試算表載入）。prizes 永遠指向目前這一類。
+  // 獎項分三類：自訂（手動新增）、賽事、商品（從 Google 試算表載入）。prizes 永遠指向目前這一類。
   let prizeSets = { manual: prizes, small: null, big: null };
   let currentCat = 'manual';
   let activeByCat = {};
-  const CAT_LABEL = { manual:'自訂', small:'小獎', big:'大獎' };
+  const CAT_LABEL = { manual:'自訂', small:'賽事', big:'商品' };
   const PRIZE_CSV = {
     small: 'https://docs.google.com/spreadsheets/d/e/2PACX-1vSz_oFyx8slQfWM2MwFdAL2yLMDc28o14cbWNSlBfDqqqGJxvfhS3MkXxqFw-7FjbCQVl4rtau0ht4t/pub?output=csv&gid=0',
     big:   'https://docs.google.com/spreadsheets/d/e/2PACX-1vSz_oFyx8slQfWM2MwFdAL2yLMDc28o14cbWNSlBfDqqqGJxvfhS3MkXxqFw-7FjbCQVl4rtau0ht4t/pub?output=csv&gid=1857965486'
@@ -1718,7 +1718,7 @@
   function renderPrizeBar(){
     prizeBar.innerHTML = '';
 
-    // 類別切換：自訂 / 小獎 / 大獎
+    // 類別切換：自訂 / 賽事 / 商品
     const tog = document.createElement('div');
     tog.className = 'cat-toggle';
     tog.setAttribute('role','group'); tog.setAttribute('aria-label','獎項類別');
@@ -1762,7 +1762,7 @@
     prizeBar.appendChild(mkBtn('⚙ 獎項設定', 'pz-chip pz-gear', ()=>{ if(!spinning) openPrizeModal(); }));
   }
 
-  /* ===== 從 Google 試算表載入小獎／大獎 ===== */
+  /* ===== 從 Google 試算表載入賽事／商品 ===== */
   const toastEl = document.getElementById('toast');
   let toastTimer = null;
   function toast(msg, bad){
